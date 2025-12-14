@@ -12,6 +12,7 @@ class Barang extends REST_Controller
     {
         parent::__construct();
         $this->load->model('Barang_model', 'barang');
+        $this->methods['index_get']['limit'] = 2;
     }
 
     // GET
@@ -68,11 +69,11 @@ class Barang extends REST_Controller
     public function index_post()
     {
         $data = [
-            'id' => $this->post('id'),
-            'nama' => $this->post('nama'),
-            'jenis' => $this->post('jenis'),
-            'harga' => $this->post('harga'),
-            'stok' => $this->post('stok')
+            'id' => $this->post('id', true),
+            'nama' => $this->post('nama', true),
+            'jenis' => $this->post('jenis', true),
+            'harga' => $this->post('harga', true),
+            'stok' => $this->post('stok', true)
         ];
 
         if ($this->barang->createBarang($data) > 0) {
@@ -91,12 +92,12 @@ class Barang extends REST_Controller
     // PUT
     public function index_put()
     {
-        $id = $this->put('id');
+        $id = $this->put('id', true);
         $data = [
-            'nama' => $this->put('nama'),
-            'jenis' => $this->put('jenis'),
-            'harga' => $this->put('harga'),
-            'stok' => $this->put('stok')
+            'nama' => $this->put('nama', true),
+            'jenis' => $this->put('jenis', true),
+            'harga' => $this->put('harga', true),
+            'stok' => $this->put('stok', true)
         ];
 
         if ($this->barang->updateBarang($data, $id) > 0) {
